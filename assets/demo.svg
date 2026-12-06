@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 368" width="860" height="368" role="img" aria-label="designmd-lint terminal demo showing off-palette color detection and clean pass">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #b0aea5; }
+      .small { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; }
+    </style>
+  </defs>
+
+  <!-- Terminal frame -->
+  <rect x="1" y="1" width="858" height="366" rx="12" fill="#141413" stroke="#30302e" stroke-width="1.5"/>
+  <path d="M1.75 13 C1.75 6.8 6.8 1.75 13 1.75 L847 1.75 C853.2 1.75 858.25 6.8 858.25 13 L858.25 38 L1.75 38 Z" fill="#1e1e1c"/>
+  <line x1="1" y1="38" x2="859" y2="38" stroke="#30302e" stroke-width="1"/>
+
+  <!-- Window dots -->
+  <circle cx="22" cy="20" r="5.5" fill="#ff5f56"/>
+  <circle cx="40" cy="20" r="5.5" fill="#ffbd2e"/>
+  <circle cx="58" cy="20" r="5.5" fill="#27c93f"/>
+  <text x="430" y="24" text-anchor="middle" class="title">designmd-lint — examples/DESIGN.md</text>
+
+  <!-- Command 1: drifted.css -->
+  <text x="24" y="70" class="mono">
+    <tspan fill="#d97757">$</tspan>
+    <tspan fill="#faf9f5"> python designmd_lint.py examples/DESIGN.md examples/drifted.css</tspan>
+  </text>
+
+  <!-- Finding 1 -->
+  <text x="24" y="102" class="mono" fill="#b0aea5">examples/drifted.css:3:15</text>
+  <text x="234" y="102" class="mono" fill="#f87171">off-palette</text>
+  <rect x="330" y="91" width="12" height="12" rx="2.5" fill="#ffffff" stroke="#5e5d59" stroke-width="1"/>
+  <text x="348" y="102" class="mono" fill="#faf9f5">#ffffff</text>
+  <text x="414" y="102" class="mono" fill="#87867f">-&gt; nearest:</text>
+  <rect x="510" y="91" width="12" height="12" rx="2.5" fill="#faf9f5" stroke="#5e5d59" stroke-width="1"/>
+  <text x="528" y="102" class="mono" fill="#dedcd1">on-primary / canvas (#faf9f5, dE=2.9)</text>
+
+  <!-- Finding 2 -->
+  <text x="24" y="128" class="mono" fill="#b0aea5">examples/drifted.css:9:21</text>
+  <text x="234" y="128" class="mono" fill="#f87171">off-palette</text>
+  <rect x="330" y="117" width="12" height="12" rx="2.5" fill="#e5e7eb" stroke="#5e5d59" stroke-width="1"/>
+  <text x="348" y="128" class="mono" fill="#faf9f5">#e5e7eb</text>
+  <text x="414" y="128" class="mono" fill="#87867f">-&gt; nearest:</text>
+  <rect x="510" y="117" width="12" height="12" rx="2.5" fill="#f5f4ed" stroke="#5e5d59" stroke-width="1"/>
+  <text x="528" y="128" class="mono" fill="#dedcd1">surface-card (#f5f4ed, dE=7.3)</text>
+
+  <!-- Finding 3 -->
+  <text x="24" y="154" class="mono" fill="#b0aea5">examples/drifted.css:13:15</text>
+  <text x="234" y="154" class="mono" fill="#f87171">off-palette</text>
+  <rect x="330" y="143" width="12" height="12" rx="2.5" fill="#3b82f6" stroke="#5e5d59" stroke-width="1"/>
+  <text x="348" y="154" class="mono" fill="#faf9f5">#3b82f6</text>
+  <text x="414" y="154" class="mono" fill="#87867f">-&gt; nearest:</text>
+  <rect x="510" y="143" width="12" height="12" rx="2.5" fill="#5e5d59" stroke="#87867f" stroke-width="1"/>
+  <text x="528" y="154" class="mono" fill="#dedcd1">ink-muted (#5e5d59, dE=71.1)</text>
+
+  <!-- Summary 1 + exit badge -->
+  <text x="24" y="190" class="mono" fill="#fca5a5">Found 3 off-palette color(s) across 1 file(s) (6 colors from yaml DESIGN.md).</text>
+  <rect x="780" y="175" width="56" height="20" rx="4" fill="#3f1d1d" stroke="#7f1d1d" stroke-width="1"/>
+  <text x="808" y="189" text-anchor="middle" class="small" fill="#fca5a5">exit 1</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="216" x2="836" y2="216" stroke="#2a2a27" stroke-width="1"/>
+
+  <!-- Command 2: clean.css -->
+  <text x="24" y="248" class="mono">
+    <tspan fill="#d97757">$</tspan>
+    <tspan fill="#faf9f5"> python designmd_lint.py examples/DESIGN.md examples/clean.css</tspan>
+  </text>
+
+  <!-- Summary 2 + exit badge -->
+  <text x="24" y="280" class="mono" fill="#4ade80">OK: 0 off-palette colors across 1 file(s) (6 colors from yaml DESIGN.md).</text>
+  <rect x="780" y="265" width="56" height="20" rx="4" fill="#143321" stroke="#166534" stroke-width="1"/>
+  <text x="808" y="279" text-anchor="middle" class="small" fill="#86efac">exit 0</text>
+
+  <!-- Palette legend bar -->
+  <rect x="24" y="312" width="812" height="34" rx="6" fill="#1c1c1a" stroke="#2c2c29" stroke-width="1"/>
+  <text x="38" y="333" class="small" fill="#87867f">DESIGN.md palette:</text>
+
+  <rect x="176" y="323" width="12" height="12" rx="2.5" fill="#141413" stroke="#5e5d59" stroke-width="1"/>
+  <text x="194" y="333" class="small" fill="#b0aea5">#141413</text>
+
+  <rect x="266" y="323" width="12" height="12" rx="2.5" fill="#faf9f5" stroke="#5e5d59" stroke-width="1"/>
+  <text x="284" y="333" class="small" fill="#b0aea5">#faf9f5</text>
+
+  <rect x="356" y="323" width="12" height="12" rx="2.5" fill="#f5f4ed" stroke="#5e5d59" stroke-width="1"/>
+  <text x="374" y="333" class="small" fill="#b0aea5">#f5f4ed</text>
+
+  <rect x="446" y="323" width="12" height="12" rx="2.5" fill="#dedcd1" stroke="#5e5d59" stroke-width="1"/>
+  <text x="464" y="333" class="small" fill="#b0aea5">#dedcd1</text>
+
+  <rect x="536" y="323" width="12" height="12" rx="2.5" fill="#5e5d59" stroke="#87867f" stroke-width="1"/>
+  <text x="554" y="333" class="small" fill="#b0aea5">#5e5d59</text>
+
+  <rect x="626" y="323" width="12" height="12" rx="2.5" fill="#d97757" stroke="#5e5d59" stroke-width="1"/>
+  <text x="644" y="333" class="small" fill="#b0aea5">#d97757</text>
+</svg>

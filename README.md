@@ -24,13 +24,9 @@ You can also point it at any directory or output machine-readable JSON for agent
 python designmd_lint.py ./DESIGN.md ./src --json
 ```
 
-## Demo Placeholder
+## Demo
 
-> **[Screenshot / GIF Placeholder]**
-> Record a 10-second terminal GIF showing:
-> 1. Running `python designmd_lint.py examples/DESIGN.md examples/drifted.css` and getting exit code `1` with off-palette hex highlights and nearest token hints (`#ffffff -> nearest: on-primary / canvas (#faf9f5, dE=2.9)`).
-> 2. Replacing the flagged colors with the suggested `DESIGN.md` tokens.
-> 3. Re-running the command and getting `OK` with exit code `0`.
+![designmd-lint terminal demo](assets/demo.svg)
 
 ## Supported `DESIGN.md` Formats
 
