@@ -48,6 +48,21 @@ class DesignMdLintTests(unittest.TestCase):
             )
             self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
 
+    def test_ansi_color_swatches_flag(self) -> None:
+        colored = subprocess.run(
+            [sys.executable, str(SCRIPT), str(EXAMPLES / "DESIGN.md"), str(EXAMPLES / "drifted.css"), "--color", "always"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertIn("\x1b[48;2;255;255;255m", colored.stdout)
+        self.assertIn("\x1b[48;2;250;249;245m", colored.stdout)
+        plain = subprocess.run(
+            [sys.executable, str(SCRIPT), str(EXAMPLES / "DESIGN.md"), str(EXAMPLES / "drifted.css"), "--color", "never"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotIn("\x1b[", plain.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

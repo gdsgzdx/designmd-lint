@@ -38,6 +38,7 @@ python designmd_lint.py ./DESIGN.md ./src --json
 | Flag | Default | Description |
 | :--- | :--- | :--- |
 | `--json` | off | Print findings as JSON for scripts and coding agents |
+| `--color <mode>` | `auto` | ANSI 24-bit color swatches: `auto` (TTY only, respects `NO_COLOR`), `always`, or `never` |
 | `--tolerance <float>` | `0.0` | Allow colors within CIELAB ΔE distance (e.g. `2.5` for tiny rounding drift) |
 | `--ext <list>` | `.css,.scss,.html,.htm,.js,.jsx,.ts,.tsx,.vue,.svelte` | Comma-separated file extensions to scan |
 

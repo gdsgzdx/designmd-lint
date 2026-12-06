@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import sys
 from dataclasses import asdict, dataclass
@@ -53,6 +54,36 @@ def normalize_hex(raw_digits: str) -> str:
 
 def hex_to_rgb(hx: str) -> tuple[int, int, int]:
     return int(hx[1:3], 16), int(hx[3:5], 16), int(hx[5:7], 16)
+
+
+def enable_windows_vt() -> bool:
+    if os.name != "nt":
+        return True
+    try:
+        import ctypes
+        k32 = ctypes.windll.kernel32
+        handle = k32.GetStdHandle(-11)  # STD_OUTPUT_HANDLE
+        mode = ctypes.c_uint32()
+        if not k32.GetConsoleMode(handle, ctypes.byref(mode)):
+            return False
+        return bool(k32.SetConsoleMode(handle, mode.value | 0x0004))
+    except Exception:
+        return False
+
+
+def should_use_color(mode: str) -> bool:
+    if mode == "always":
+        return True
+    if mode == "never" or "NO_COLOR" in os.environ or not sys.stdout.isatty():
+        return False
+    return enable_windows_vt()
+
+
+def color_swatch(hx: str, use_color: bool) -> str:
+    if not use_color:
+        return ""
+    r, g, b = hex_to_rgb(hx)
+    return f"\x1b[48;2;{r};{g};{b}m  \x1b[0m "
 
 
 def rgb_to_lab(rgb: tuple[int, int, int]) -> tuple[float, float, float]:
@@ -256,6 +287,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("design_md", type=Path, help="Path to DESIGN.md")
     parser.add_argument("targets", nargs="+", type=Path, help="Files or directories to scan")
     parser.add_argument("--json", action="store_true", help="Output findings as JSON")
+    parser.add_argument("--color", choices=("auto", "always", "never"), default="auto", help="ANSI color swatches (default: auto)")
     parser.add_argument("--tolerance", type=float, default=0.0, help="Allowed CIELAB dE distance (default: 0)")
     parser.add_argument("--ext", default=",".join(sorted(DEFAULT_EXTS)), help="Comma-separated file extensions")
     args = parser.parse_args(argv)
@@ -287,14 +319,19 @@ def main(argv: list[str] | None = None) -> int:
             "violations": [asdict(f) for f in findings],
         }, indent=2))
     else:
+        use_color = should_use_color(args.color)
+        tag_fail = "\x1b[31moff-palette\x1b[0m" if use_color else "off-palette"
+        tag_ok = "\x1b[32mOK:\x1b[0m" if use_color else "OK:"
         for f in findings:
+            sw_found = color_swatch(f.found, use_color)
+            sw_near = color_swatch(f.nearest_hex, use_color)
             print(
-                f"{f.file}:{f.line}:{f.col}  off-palette {f.raw}  -> nearest: {f.nearest_token} ({f.nearest_hex}, dE={f.delta_e})"
+                f"{f.file}:{f.line}:{f.col}  {tag_fail} {sw_found}{f.raw}  -> nearest: {sw_near}{f.nearest_token} ({f.nearest_hex}, dE={f.delta_e})"
             )
         if findings:
             print(f"\nFound {len(findings)} off-palette color(s) across {len(files)} file(s) ({len(palette)} colors from {mode} DESIGN.md).")
         else:
-            print(f"OK: 0 off-palette colors across {len(files)} file(s) ({len(palette)} colors from {mode} DESIGN.md).")
+            print(f"{tag_ok} 0 off-palette colors across {len(files)} file(s) ({len(palette)} colors from {mode} DESIGN.md).")
 
     return 1 if findings else 0
 
