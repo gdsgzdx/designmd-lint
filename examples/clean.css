@@ -1,0 +1,14 @@
+body {
+  background: #faf9f5;
+  color: #141413;
+}
+
+.card {
+  background-color: #f5f4ed;
+  border: 1px solid #dedcd1;
+}
+
+.cta-button {
+  background: #d97757;
+  color: #faf9f5;
+}

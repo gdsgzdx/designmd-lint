@@ -1,0 +1,19 @@
+/* Example CSS with typical AI coding-agent color drift */
+body {
+  background: #ffffff;
+  color: #141413;
+}
+
+.card {
+  background-color: #f5f4ed;
+  border: 1px solid #e5e7eb;
+}
+
+.cta-button {
+  background: #3b82f6;
+  color: #faf9f5;
+}
+
+.partner-badge {
+  color: rgb(29, 161, 242); /* designmd-lint-ignore */
+}
