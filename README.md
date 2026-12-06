@@ -1,16 +1,26 @@
 # designmd-lint
 
-Zero-dependency CLI that checks frontend code against your project's `DESIGN.md` color palette and suggests the nearest valid token for coding agents.
+Catch off-palette colors that AI coding agents (or humans) sneak into your frontend code, and get the closest valid replacement from your `DESIGN.md`.
 
-## Why
+![designmd-lint terminal demo](assets/demo.svg)
 
-Dropping a `DESIGN.md` (such as those from [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)) into a repository tells a coding agent what your UI *should* look like, but agents still silently drift—emitting Tailwind default blues (`#3b82f6`), generic grays (`#f5f5f5`), or invented hex values that aren't in the spec.
+## What Problem Does This Solve?
 
-Because `DESIGN.md` is plain text, there is no deterministic check in the loop. `designmd-lint` turns the color palette declared in `DESIGN.md` into a fast, zero-dependency linter so you—or your coding agent—can catch off-palette colors before committing.
+A popular workflow (see [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)) is dropping a `DESIGN.md` into your repo so AI coding agents—like Cursor, Claude Code, or Codex—match a brand's design system.
+
+In practice, agents still drift when writing CSS or HTML:
+
+| Your `DESIGN.md` rule | What the AI actually writes | What `designmd-lint` tells you |
+| :--- | :--- | :--- |
+| Warm ivory background `#faf9f5` | Pure white `#ffffff` | Line 3 is off-palette → use `canvas (#faf9f5)` |
+| Warm gray border `#dedcd1` | Tailwind gray `#e5e7eb` | Line 9 is off-palette → use `surface-card (#f5f4ed)` |
+| Terracotta CTA `#d97757` | Default Tailwind blue `#3b82f6` | Line 13 is off-palette → nearest palette token + exit code `1` |
+
+`designmd-lint` reads the allowed colors from your `DESIGN.md`, scans your frontend files, flags every stray color with its exact file/line, and returns exit code `1` until everything matches.
 
 ## Quick Start
 
-Requires Python 3.9+. No third-party packages needed.
+Requires Python 3.9+. Zero third-party dependencies.
 
 ```bash
 git clone https://github.com/gdsgzdx/designmd-lint.git
@@ -18,15 +28,23 @@ cd designmd-lint
 python designmd_lint.py examples/DESIGN.md examples/drifted.css
 ```
 
-You can also point it at any directory or output machine-readable JSON for agent hooks and CI:
+> `examples/drifted.css` intentionally contains 3 off-palette colors, so the command above exits with code `1` and lists all 3 violations with suggestions.
+> Run `python designmd_lint.py examples/DESIGN.md examples/clean.css` to see a passing check (`OK`, exit code `0`).
+
+Scan your own project directory (or emit JSON for scripts and agent hooks):
 
 ```bash
+python designmd_lint.py ./DESIGN.md ./src
 python designmd_lint.py ./DESIGN.md ./src --json
 ```
 
-## Demo
+## Using It With a Coding Agent
 
-![designmd-lint terminal demo](assets/demo.svg)
+Add one line to your `AGENTS.md`, `CLAUDE.md`, or `.cursorrules`:
+
+```markdown
+After editing UI files, run `python designmd_lint.py DESIGN.md src/` and fix any off-palette colors until it exits 0.
+```
 
 ## Supported `DESIGN.md` Formats
 
@@ -46,7 +64,7 @@ Add `designmd-lint-ignore` on any line to skip an intentional exception (such as
 
 ## Exit Codes
 
-- `0` — No off-palette colors found.
+- `0` — All scanned colors match `DESIGN.md`.
 - `1` — One or more off-palette colors found.
 - `2` — Invalid arguments, missing file, or no colors found in `DESIGN.md`.
 
